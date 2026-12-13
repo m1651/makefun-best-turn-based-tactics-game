@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thorntide Tactics — a tiny turn-based tactics battle</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #08181f;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  /* The game draws at a fixed 1280x800 and scales to fit the window while
+     keeping its aspect ratio, so layout never breaks at odd sizes. */
+  canvas {
+    width: min(100vw, calc(100vh * 1.6));
+    height: min(100vh, calc(100vw / 1.6));
+    display: block;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+        aria-label="Thorntide Tactics game board"></canvas>
+<noscript>Thorntide Tactics needs JavaScript to play.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
